@@ -6,6 +6,10 @@ const escape = (text) => String(text).replace(/[&<>"']/g, character => ({
 const paragraphs = (items) => items.map(text => `<p>${escape(text)}</p>`).join('');
 const arrow = '<span aria-hidden="true">→</span>';
 const priceLabel = (event) => event.price === 0 ? 'Free' : `$${event.price}`;
+const bookingLabel = (event) => {
+  if (!event.checkout) return 'Registration opens soon';
+  return event.price === 0 ? 'Registration required' : 'per person';
+};
 const icon = (name) => {
   const paths = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 3v4m10-4v4M3 11h18"/>',
@@ -14,7 +18,11 @@ const icon = (name) => {
   };
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
 };
-const ticketButton = (event, light = false) => event.postponed ? '' : `<a class="button ${light ? 'button-light' : 'button-dark'} event-ticket-button" href="#tickets">${event.price === 0 ? 'Register for free' : 'Get your ticket'} ${arrow}</a>`;
+const ticketButton = (event, light = false) => {
+  if (event.postponed) return '';
+  const label = event.checkout ? (event.price === 0 ? 'Register for free' : 'Get your ticket') : 'Get registration updates';
+  return `<a class="button ${light ? 'button-light' : 'button-dark'} event-ticket-button" href="#tickets">${label} ${arrow}</a>`;
+};
 const facts = (event) => `<ul class="event-facts">
   <li>${icon('calendar')}<time datetime="${event.date}">${escape(event.dateLabel)}</time></li>
   <li>${icon('clock')}<span>${escape(event.time)}</span></li>
@@ -26,7 +34,7 @@ export function renderEventCards(eventList = events) {
   const postponed = eventList.filter(event => event.postponed);
   return [...scheduled, ...postponed].map(event => `<article class="event-card">
     <a class="event-card-link" href="${eventPath(event)}" aria-label="Explore ${escape(event.title)}, ${escape(event.shortDate || event.dateLabel)}">
-      <div class="event-card-media${event.webinar ? ' event-card-media-artwork' : ''}">
+      <div class="event-card-media${event.cardArtwork ? ' event-card-media-artwork' : ''}">
         <img src="${event.image}" alt="${escape(event.imageAlt)}" width="${event.imageWidth}" height="${event.imageHeight}" loading="lazy" decoding="async" />
         ${event.postponed ? '' : `<span class="event-date-badge" aria-hidden="true"><strong>${event.day}</strong>${event.month}</span>`}
       </div>
@@ -34,7 +42,7 @@ export function renderEventCards(eventList = events) {
         <p class="event-card-category">${escape(event.format)}${event.shortDate ? ` <span>·</span> ${escape(event.shortDate)}` : ''}</p>
         <h3>${escape(event.displayTitle || event.title)}${event.edition ? `<span>${escape(event.edition)}</span>` : ''}</h3>
         <p class="event-card-description">${escape(event.excerpt)}</p>
-        <div class="event-card-meta">${event.postponed ? `<strong>${escape(event.dateLabel)}</strong>` : `<span>${escape(event.time)}<br />${escape(event.location)}</span><span class="event-card-price">${priceLabel(event)}<small>${event.price === 0 ? 'Registration required' : 'per person'}</small></span>`}</div>
+        <div class="event-card-meta">${event.postponed ? `<strong>${escape(event.dateLabel)}</strong>` : `<span>${escape(event.time)}<br />${escape(event.location)}</span><span class="event-card-price">${priceLabel(event)}<small>${bookingLabel(event)}</small></span>`}</div>
         <span class="event-card-cta">Explore event ${arrow}</span>
       </div>
     </a>
@@ -174,7 +182,7 @@ export function renderEventPage(event) {
       <aside class="event-hero-booking" aria-label="Event at a glance">
         <p class="demo-eyebrow">${escape(event.format)}</p>
         ${event.postponed ? `<p class="event-subtitle"><strong>${escape(event.dateLabel)}</strong></p>` : `${facts(event)}
-        <p class="event-hero-price">${priceLabel(event)}<span>${event.price === 0 ? 'Registration required' : 'per person'}</span></p>
+        <p class="event-hero-price">${priceLabel(event)}<span>${bookingLabel(event)}</span></p>
         <p class="event-price-note">${escape(event.priceNote)}</p>
         ${ticketButton(event, true)}
         <a class="event-programme-link" href="#programme">${event.webinar ? 'See what we’ll explore' : 'View the programme'} ↓</a>`}
@@ -222,7 +230,7 @@ export function renderEventPage(event) {
 
   ${event.postponed ? '' : `<section class="demo-landing-section event-tickets" aria-labelledby="event-tickets-title"><div class="event-section-layout">
     <div><p class="demo-eyebrow">Be part of it</p><h2 id="event-tickets-title">${event.edition === 'Sydney' ? 'Join us in Sydney' : 'Join us online'}</h2>${facts(event)}</div>
-    <div class="event-ticket-summary"><p class="event-ticket-price">${priceLabel(event)}<span>${event.price === 0 ? 'Registration required' : 'per person'}</span></p><h3>Your ${event.price === 0 ? 'registration' : 'ticket'} includes</h3><ul>${event.inclusions.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${event.joiningNote ? `<p class="event-joining-note">${escape(event.joiningNote)}</p>` : ''}${ticketButton(event)}<p class="event-ticket-tagline">Learn. Connect. Grow.</p></div>
+    <div class="event-ticket-summary"><p class="event-ticket-price">${priceLabel(event)}<span>${bookingLabel(event)}</span></p><h3>${event.checkout ? `Your ${event.price === 0 ? 'registration' : 'ticket'} includes` : 'What’s included'}</h3><ul>${event.inclusions.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${event.joiningNote ? `<p class="event-joining-note">${escape(event.joiningNote)}</p>` : ''}${ticketButton(event)}<p class="event-ticket-tagline">Learn. Connect. Grow.</p></div>
   </div></section>`}
 
   ${event.webinar ? renderWebinarFaq(event) : ''}
@@ -243,13 +251,13 @@ export function renderEventPage(event) {
 
   ${event.postponed ? '' : `<section class="demo-landing-section event-checkout" id="tickets" aria-labelledby="event-checkout-title" tabindex="-1">
     <div class="event-checkout-inner">
-      <div class="event-section-heading"><p class="demo-eyebrow">${event.price === 0 ? 'Free registration' : 'Ticket booking'}</p><h2 id="event-checkout-title">Book your place</h2><p>${escape(event.title)}<br />${escape(event.dateLabel)} · ${escape(event.time)}</p></div>
+      <div class="event-section-heading"><p class="demo-eyebrow">${event.price === 0 ? 'Free registration' : 'Ticket booking'}</p><h2 id="event-checkout-title">${event.checkout ? 'Book your place' : bookingLabel(event)}</h2><p>${escape(event.title)}<br />${escape(event.dateLabel)} · ${escape(event.time)}</p></div>
       ${event.checkout ? '<p class="event-checkout-status" role="status">Loading the secure Humanitix checkout...</p>' : ''}
       ${event.checkout ? `<div class="event-checkout-widget">
         <iframe data-checkout="${escape(event.checkout.slug)}" title="${escape(event.title)} ticket checkout"></iframe>
       </div>
       <p class="event-checkout-fallback">Having trouble with the checkout? <a href="${escape(event.checkout.url)}" target="_blank" rel="noopener noreferrer">Open on Humanitix <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>`
-      : `<div class="event-checkout-placeholder"><h3>Online ticket booking is coming soon</h3><p>Tickets for this event will be available here soon. Join the YogaRise list to hear when bookings open.</p><a class="button button-dark" href="#newsletter">Keep me updated ${arrow}</a></div>`}
+      : `<div class="event-checkout-placeholder"><p>Join the YogaRise list for event updates.</p><a class="button button-dark" href="#newsletter">Join the YogaRise list ${arrow}</a></div>`}
     </div>
   </section>`}
   </div>`;
