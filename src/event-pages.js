@@ -34,8 +34,8 @@ export function renderEventCards(eventList = events) {
   const postponed = eventList.filter(event => event.postponed);
   return [...scheduled, ...postponed].map(event => `<article class="event-card">
     <a class="event-card-link" href="${eventPath(event)}" aria-label="Explore ${escape(event.title)}, ${escape(event.shortDate || event.dateLabel)}">
-      <div class="event-card-media${event.cardArtwork ? ' event-card-media-artwork' : ''}">
-        <img src="${event.image}" alt="${escape(event.imageAlt)}" width="${event.imageWidth}" height="${event.imageHeight}" loading="lazy" decoding="async" />
+      <div class="event-card-media">
+        <img src="${event.image}" alt="${escape(event.imageAlt)}" width="${event.imageWidth}" height="${event.imageHeight}"${event.cardImagePosition ? ` style="object-position: ${escape(event.cardImagePosition)}"` : ''} loading="lazy" decoding="async" />
         ${event.postponed ? '' : `<span class="event-date-badge" aria-hidden="true"><strong>${event.day}</strong>${event.month}</span>`}
       </div>
       <div class="event-card-copy">
