@@ -5,6 +5,7 @@ const sharedFaqs = [
 ];
 
 const standardTime = '12:00 pm to 1:00 pm AEDT';
+const cameraFaq = ['Do I need to have my camera on?', 'We encourage cameras during the whole event to help make conversations more personal.'];
 
 export const webinars = [
   {
@@ -63,7 +64,7 @@ export const webinars = [
       },
       invitation: 'Join fellow yoga professionals to reflect on how you do business and explore what it could mean for your teaching to support you too.',
       faqs: [
-        ['Do I need to have my camera on?', 'We encourage cameras during the whole event to help make conversations more personal.'],
+        cameraFaq,
         ['Will this webinar cover pricing, marketing and business systems?', 'This session focuses on the beliefs and expectations behind your business decisions, particularly around money, giving, receiving and self-worth. We won’t work through pricing formulas, marketing plans or software setup.'],
         ['Do I need to share personal financial information?', 'No. You won’t be asked to disclose your income or financial circumstances.'],
       ],
@@ -144,9 +145,11 @@ export const webinars = [
     description: 'Join YogaRise and Emma Scott, founder of Emmiko, for a free online session on building a clear, recognisable wellbeing brand that supports sustainable growth.',
     excerpt: 'Get clear on what makes you different and help the right people find you. A practical branding webinar with Emma Scott.',
     imageAlt: 'Emma Scott, founder of Emmiko and presenter of Beyond the Mat',
-    priceNote: 'Free 90-minute live webinar.',
-    checkout: null,
-    inclusions: ['90-minute live webinar', 'Practical next steps to strengthen your wellbeing brand'],
+    checkout: {
+      slug: 'beyond-the-mat-differentiating-your-wellbeing-brand-for-sustainable-growth',
+      url: 'https://events.humanitix.com/beyond-the-mat-differentiating-your-wellbeing-brand-for-sustainable-growth/tickets',
+    },
+    inclusions: ['90-minute live webinar', 'Practical next steps to strengthen your wellbeing brand', 'Joining link by email', 'Session recording after the event'],
     introductionTitle: 'Bringing what makes you different into focus',
     introduction: [
       'You bring your own experience, values and approach to your teaching. But putting that difference into words, and helping potential students recognise it, isn’t always easy.',
@@ -185,7 +188,7 @@ export const webinars = [
         ],
       },
       invitation: 'Give yourself space to clarify your direction, recognise the value of your work and build a brand that supports where you want to go.',
-      faqs: [],
+      faqs: [cameraFaq],
     },
   },
 ].map(event => ({
