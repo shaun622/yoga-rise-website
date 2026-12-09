@@ -7,7 +7,7 @@ import presenter from './demo-pages/become-a-speaker.html?raw';
 import contact from './demo-pages/contact.html?raw';
 import { mountContactForm } from './contact-form.js';
 import { events as eventCatalogue } from '../content/events.js';
-import { mountEventThankYou, renderEventsIndex, renderEventPage, renderEventThankYou } from './event-pages.js';
+import { mountEventReplay, mountEventSeries, mountEventsIndex, mountEventThankYou, renderEventsIndex, renderEventPage, renderEventThankYou } from './event-pages.js';
 import { mountEventTickets } from './event-tickets.js';
 
 const pages = new Map([
@@ -34,6 +34,16 @@ function loadBookingCalendar() {
   document.head.append(script);
 }
 
+function mountEventContent(path, main) {
+  if (path === '/events') mountEventsIndex();
+  else if (path === '/events/thank-you') mountEventThankYou();
+  else if (path.startsWith('/events/')) {
+    if (main.querySelector('[data-series-dates]')) mountEventSeries();
+    if (main.querySelector('.event-replay')) mountEventReplay();
+    mountEventTickets();
+  }
+}
+
 // Ready routes are emitted as static HTML for launch. Retain this renderer for
 // local source previews and the explicitly development-only form drafts.
 export function renderDemoPage() {
@@ -46,8 +56,7 @@ export function renderDemoPage() {
   if (main.hasAttribute('data-ready-page')) {
     if (path === '/book-a-call') loadBookingCalendar();
     if (path === '/contact') mountContactForm();
-    if (path === '/events/thank-you') mountEventThankYou();
-    else if (path.startsWith('/events/')) mountEventTickets();
+    mountEventContent(path, main);
     return true;
   }
 
@@ -78,8 +87,7 @@ export function renderDemoPage() {
     loadBookingCalendar();
   }
   if (path === '/contact') mountContactForm();
-  if (path === '/events/thank-you') mountEventThankYou();
-  else if (path.startsWith('/events/')) mountEventTickets();
+  mountEventContent(path, main);
   // Native initial fragment navigation may run before this content exists.
   if (location.hash) {
     let fragment;

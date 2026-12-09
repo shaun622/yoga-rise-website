@@ -5,6 +5,7 @@ import { resolve, relative } from 'node:path';
 import { activeContentPages } from '../content/page-release.js';
 import { articles } from '../content/articles.js';
 import { events, eventPath } from '../content/events.js';
+import { renderEventPage, renderEventsIndex } from '../src/event-pages.js';
 import { contentPagesPlugin } from '../build/content-pages-plugin.js';
 import { articlesPlugin } from '../build/articles-plugin.js';
 import { launchPlugin } from '../build/launch-plugin.js';
@@ -57,45 +58,45 @@ test('survey thank-you shows the Sydney postponement and the free online event',
 
   const offers = [...html.matchAll(/<article class="survey-offer"[\s\S]*?<\/article>/g)].map(([offer]) => offer);
   assert.equal(offers.length, 2);
-  for (const [index, edition, label] of [[0, 'Sydney', 'View Sydney Event'], [1, 'Online', 'View Online Event']]) {
+  for (const [index, edition, label] of [[0, 'Sydney', 'View Sydney Event'], [1, 'Online', 'Watch the Replay']]) {
     const event = events.find(item => item.edition === edition);
     const offer = offers[index];
     if (event.postponed) {
       assert.ok(offer.includes(event.dateLabel));
       assert.doesNotMatch(offer, /datetime=|\$\d+/);
     } else {
-      assert.match(offer, /<strong>Free<\/strong>/);
+      assert.match(offer, /Free replay/);
       assert.doesNotMatch(offer, /\$\d+|\boff\b/);
       assert.ok(offer.includes(`datetime="${event.date}"`));
     }
-    assert.ok(offer.includes(`href="${eventPath(event)}">${label}`));
+    assert.ok(offer.includes(`href="${eventPath(event)}${event.replay ? '#replay' : ''}">${label}`));
     assert.ok(bundle[`${eventPath(event).slice(1)}index.html`], 'Offer destination is published');
   }
-  assert.match(offers[1], /7:00 pm - 8:15 pm AEDT/);
-  assert.match(offers[1], /Live via Zoom/);
+  assert.doesNotMatch(offers[1], /Live via Zoom|Free event/);
   assert.doesNotMatch(read('src/survey-thank-you.js'), /subscribeToMailerLite|addEventListener/);
   assert.match(read('yoga-teacher-industry-survey/index.html'), /https:\/\/form\.jotform\.com\/jsform\/262418532735459/);
 });
 
-test('free online registration renders consistently, including the link from Sydney', () => {
+test('the December online event is in Past events and offers its replay without registration', () => {
   const online = events.find(event => event.edition === 'Online');
   const sydney = events.find(event => event.edition === 'Sydney');
   assert.equal(online.price, 0);
   const onlineHtml = bundle[`events/${online.slug}/index.html`].source;
-  assert.match(onlineHtml, /event-hero-price">Free<span>Registration required/);
-  assert.match(onlineHtml, /event-ticket-price">Free<span>Registration required/);
-  assert.match(onlineHtml, /Your registration includes/);
-  assert.match(onlineHtml, /Free registration/);
+  assert.match(onlineHtml, /youtube-nocookie\.com\/embed\/jsyALxtRBmA/);
+  assert.doesNotMatch(onlineHtml, /Register for free|Registration required|id="tickets"|data-checkout=/);
+  assert.equal((onlineHtml.match(/data-replay-start=/g) ?? []).length, 7);
+  assert.match(onlineHtml, /href="https:\/\/youtu.be\/jsyALxtRBmA\?t=1630" data-replay-start="1630"/);
   const buttons = [...onlineHtml.matchAll(/<a\b[^>]*class="[^"]*event-ticket-button[^>]*>([\s\S]*?)<\/a>/g)];
   assert.ok(buttons.length > 0);
-  for (const [, label] of buttons) assert.match(label, /Register for free/);
+  for (const [, label] of buttons) assert.match(label, /Watch replay/);
   assert.doesNotMatch(onlineHtml, /\$25|\$0|\$-\d/);
   const sydneyHtml = bundle[`events/${sydney.slug}/index.html`].source;
-  assert.match(sydneyHtml, /Live online via Zoom · Free<\/p>/);
-  const cards = [...bundle['events/index.html'].source.matchAll(/<article class="event-card">[\s\S]*?<\/article>/g)];
-  const onlineCard = cards.find(([html]) => html.includes(`/events/${online.slug}/`))[0];
-  assert.match(onlineCard, /event-card-price">Free<small>Registration required/);
-  assert.doesNotMatch(onlineCard, /\$25|\$0/);
+  assert.match(sydneyHtml, /<br \/>Free replay<\/p>/);
+  const index = bundle['events/index.html'].source;
+  const replayLink = `${eventPath(online)}#replay`;
+  const [upcoming, past] = index.split('id="past-events"');
+  assert.ok(!upcoming.includes(replayLink));
+  assert.ok(past.includes(replayLink));
 });
 
 test('both homepage explore buttons lead to Events', () => {
@@ -109,10 +110,10 @@ test('every catalogue event has a linked static detail page and the shared menu 
   const index = bundle['events/index.html'].source;
   for (const event of events) {
     const path = eventPath(event);
-    assert.ok(index.includes(`href="${path}"`), `Missing listing link: ${path}`);
+    assert.ok(index.includes(`href="${path}${event.replay ? '#replay' : ''}"`), `Missing listing link: ${path}`);
     const html = bundle[`${path.slice(1)}index.html`]?.source;
     assert.ok(html, `Missing static route: ${path}`);
-    assert.ok(html.includes(event.dateLabel), `Missing event date: ${path}`);
+    if (event.dateLabel) assert.ok(html.includes(event.dateLabel), `Missing event date: ${path}`);
     assert.ok(html.includes('href="/events/"'), `Missing return link: ${path}`);
   }
   const navigation = bundle['index.html'].source.match(/<nav\b[^>]*id="primary-navigation"[\s\S]*?<\/nav>/)?.[0];
@@ -121,7 +122,7 @@ test('every catalogue event has a linked static detail page and the shared menu 
 });
 
 test('event ticket anchors resolve to one checkout and only supplied event codes are embedded', () => {
-  for (const event of events.filter(event => !event.postponed)) {
+  for (const event of events.filter(event => !event.postponed && !event.replay)) {
     const html = bundle[`events/${event.slug}/index.html`].source;
     assert.equal((html.match(/id="tickets"/g) || []).length, 1);
     const links = [...html.matchAll(/<a\b[^>]*class="[^"]*event-ticket-button[^>]*>/g)];
@@ -149,21 +150,33 @@ test('Sydney postponement reaches the listing, confirmations and cross-links wit
   }
   const detail = bundle[`events/${sydney.slug}/index.html`].source;
   assert.doesNotMatch(detail, /href="#tickets"|id="tickets"|Get your ticket|Book your place/);
-  assert.match(detail, /href="\/events\/the-yoga-industry-connect-online\/"/);
+  assert.match(detail, /href="\/events\/the-yoga-industry-connect-online\/#replay"/);
   for (const event of events) {
-    assert.equal(Boolean(bundle[`events/${event.slug}/calendar.ics`]), !event.postponed);
+    assert.equal(Boolean(bundle[`events/${event.slug}/calendar.ics`]), Boolean(event.startsAt && event.endsAt));
   }
 });
 
-test('online event publishes its supplied Humanitix checkout, separate from Sydney', () => {
-  const online = events.find(event => event.edition === 'Online');
-  assert.deepEqual(online.checkout, {
-    slug: 'the-yoga-industry-connect-online',
-    url: 'https://events.humanitix.com/the-yoga-industry-connect-online/tickets',
+test('the recurring Industry Connect series uses one page and checkout for all confirmed dates', () => {
+  const series = events.find(event => event.slug === 'yogarise-industry-connect');
+  assert.deepEqual(series.checkout, {
+    slug: 'yoga-industry-connect-online',
+    url: 'https://events.humanitix.com/yoga-industry-connect-online/tickets',
   });
-  const html = bundle[`events/${online.slug}/index.html`].source;
-  assert.match(html, /data-checkout="the-yoga-industry-connect-online"/);
-  assert.doesNotMatch(html, /data-checkout="the-yoga-industry-connect"/);
+  const now = Date.parse('2026-12-09T06:00:00Z');
+  const html = renderEventPage({
+    ...series,
+    dates: [...series.dates, { startsAt: '2027-05-18T19:00:00+10:00', endsAt: '2027-05-18T19:45:00+10:00' }],
+  }, now);
+  assert.equal((html.match(/data-checkout="yoga-industry-connect-online"/g) ?? []).length, 1);
+  assert.match(html, /Tuesday 19 January 2027/);
+  assert.match(html, /Tuesday 18 May 2027/);
+  assert.match(html, /pm AEDT/);
+  assert.match(html, /pm AEST/);
+  const index = renderEventsIndex(read('src/demo-pages/events.html'), now);
+  assert.ok(index.split('id="past-events"')[0].includes('19 January 2027'));
+  const afterDate = renderEventsIndex(read('src/demo-pages/events.html'), Date.parse('2027-01-19T09:00:00Z'));
+  assert.doesNotMatch(afterDate, /19 January 2027/);
+  assert.match(afterDate, /Next date to be announced/);
 });
 
 test('Events and the online event share the supplied laptop image without replacing Sydney imagery', () => {

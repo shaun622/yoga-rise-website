@@ -1,4 +1,5 @@
 import { webinars } from './webinars.js';
+import { industryConnect } from './industry-connect.js';
 
 // The listing, detail routes and sharing metadata use
 // this one catalogue. Checkout details stay null until supplied by YogaRise.
@@ -77,9 +78,9 @@ export const events = [
     joiningNote: '',
     firstEvent: "The Yoga Industry Connect is our first in-person event, and we'd love you to be part of it.",
     otherSlug: 'the-yoga-industry-connect-online',
-    otherTitle: "Can't make it to Sydney? Join us online.",
-    otherCopy: "We're also hosting a shorter online edition of The Yoga Industry Connect for yoga professionals who can't attend in person.",
-    otherLabel: 'Explore the online event',
+    otherTitle: 'Watch the online edition',
+    otherCopy: 'Catch up on the December online edition of The Yoga Industry Connect, including the presentations and YogaRise Industry Survey insights.',
+    otherLabel: 'Watch the replay',
     sponsors: [
       { name: 'YourStory', url: 'https://yourstory.net.au/', image: '/assets/yourstory-sponsor.webp', width: 640, height: 443 },
     ],
@@ -103,45 +104,36 @@ export const events = [
     venueNote: '',
     price: 0,
     subtitle: 'An Evening of Learning & Connection for Yoga Professionals',
-    description: 'Three practical educational sessions, insights from the Industry Survey and opportunities to connect with yoga teachers, studio owners, educators and professionals across Australia.',
-    excerpt: 'Fresh perspectives and meaningful conversations, wherever you are. Join the yoga community live online.',
+    description: 'Watch the free replay of the 8 December 2026 event, with practical sessions on yoga business systems, branding, marketing and the YogaRise Industry Survey.',
+    excerpt: 'Watch Nic Dorsch, Emma Scott and Valerie Saindon share practical ideas for yoga professionals, plus insights from the YogaRise Industry Survey.',
     image: '/assets/events-online-20261020.webp',
     imageAlt: 'Illustrative image of yoga professionals connecting on a group video call displayed on a laptop',
     imageWidth: 1600, imageHeight: 900,
     introductionTitle: 'Professional learning and connection, wherever you are',
     introduction: [
-      'The Yoga Industry Connect Online brings together yoga professionals from across Australia for an evening of practical education, industry insights and meaningful conversations.',
-      'Hosted by YogaRise, this interactive event is designed to help you gain fresh perspectives, explore ideas for your career or business and connect with others who understand the industry.',
-      "With focused educational sessions and dedicated online networking opportunities, you'll have the chance to learn, exchange experiences and expand your professional connections.",
-    ],
-    programmeTitle: 'The evening programme',
-    programme: [
-      ['7:00 - 7:05 pm', 'Arrival, welcome & Acknowledgement of Country'],
-      ['7:05 - 7:15 pm', 'Introducing YogaRise'],
-      ['7:15 - 7:25 pm', 'YogaRise Industry Survey insights'],
-      ['7:25 - 7:35 pm', 'Getting Your Systems in Flow with Nic Dorsch'],
-      ['7:35 - 7:40 pm', 'Community connection & online networking'],
-      ['7:40 - 7:55 pm', 'How to Build a Brand in the Wellbeing Space with Emma Scott'],
-      ['7:55 - 8:00 pm', 'Community connection & online networking'],
-      ['8:00 - 8:15 pm', 'Marketing That Connects with Valerie Saindon'],
-      ['8:15 pm', 'Event concludes'],
+      'The Yoga Industry Connect Online brought together yoga professionals from across Australia for an evening of practical education, industry insights and meaningful conversations.',
+      'The replay covers how to simplify your systems, build a recognisable wellbeing brand and share your work through marketing that connects.',
     ],
     learningIntro: 'Short, focused sessions offering different perspectives and practical ideas you can take into your career or business.',
-    connectionTitle: 'Real connections, even online',
-    connection: ["The Yoga Industry Connect is designed to make professional connections easier. We've included dedicated Community Connection moments to give you opportunities to meet other attendees, exchange experiences and share ideas."],
-    inclusions: ['Access to all three educational presentations', 'Insights from the YogaRise Industry Survey', 'Interactive online networking opportunities'],
-    priceNote: 'Includes all sessions and online networking.',
-    joiningNote: 'Your joining details will be provided after registration.',
-    firstEvent: "Join the online edition of The Yoga Industry Connect. We'd love you to be part of it.",
+    firstEvent: 'Thank you to the presenters and everyone who joined our first online Industry Connect.',
     otherSlug: 'the-yoga-industry-connect-sydney',
     otherTitle: 'Prefer to connect in person?',
     otherCopy: "We're also hosting The Yoga Industry Connect in Sydney, bringing together yoga professionals for a morning of practical education, industry conversations and face-to-face networking.",
     otherLabel: 'Explore the Sydney event',
-    checkout: {
-      slug: 'the-yoga-industry-connect-online',
-      url: 'https://events.humanitix.com/the-yoga-industry-connect-online/tickets',
+    replay: {
+      videoId: 'jsyALxtRBmA',
+      chapters: [
+        [0, 'Welcome and introduction'],
+        [57, 'About YogaRise'],
+        [214, 'Yoga Industry Survey insights'],
+        [737, 'Nic Dorsch · Get Your Systems in Flow'],
+        [1630, 'Emma Scott · Building a Brand in the Wellbeing Space'],
+        [2419, 'Valerie Saindon · Marketing That Connects'],
+        [2970, 'Closing thoughts and what’s next'],
+      ],
     },
   },
+  industryConnect,
   ...webinars,
 ];
 
