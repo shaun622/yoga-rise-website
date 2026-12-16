@@ -46,6 +46,23 @@ function renderedSite() {
 const bundle = renderedSite();
 const pages = Object.entries(bundle).filter(([name]) => name.endsWith('.html'));
 
+test('survey report offers its reader and the original PDF as separate actions', () => {
+  const path = 'yoga-teacher-industry-survey/report/';
+  const report = bundle[path + 'index.html'].source;
+  const pdf = '/assets/yogarise-2026-industry-survey-report.pdf';
+  assert.equal(report.split(`href="${pdf}" data-read-report`).length - 1, 3, 'Hero, feature and cover fall back to the PDF');
+  assert.equal(report.split(`href="${pdf}" download`).length - 1, 2);
+  assert.ok(bundle['resources/index.html'].source.includes(`href="/${path}#reader"`));
+  const reader = read('src/survey-reader.html');
+  const pageCount = reader.match(/<section>/g).length;
+  assert.equal(pageCount, 10);
+  for (let number = 1; number <= pageCount; number++) {
+    const image = readFileSync(`public/assets/survey-2026/${number}.webp`);
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+  }
+  assert.equal(readFileSync('public' + pdf).toString('ascii', 0, 5), '%PDF-');
+});
+
 test('survey thank-you shows the Sydney postponement and the free online event', () => {
   const html = bundle['yoga-teacher-industry-survey/thank-you/index.html'].source;
   assert.match(html, /<h1>Thank you for sharing your voice\.<\/h1>/);

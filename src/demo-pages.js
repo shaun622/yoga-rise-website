@@ -39,6 +39,10 @@ function loadBookingCalendar() {
 function mountPageContent(path, main) {
   const video = main.querySelector('.event-replay');
   if (video) mountVideoChapters(video);
+  if (path === '/yoga-teacher-industry-survey/report' && window.HTMLDialogElement?.prototype.showModal) {
+    // The ordinary PDF links still work if the reader cannot load.
+    import('./survey-reader.js').then(({ mountSurveyReader }) => mountSurveyReader(main));
+  }
   if (path === '/events') mountEventsIndex();
   else if (path === '/events/thank-you') mountEventThankYou();
   else if (path.startsWith('/events/')) {
