@@ -10,6 +10,7 @@ const readyPages = [
   ['events/thank-you', 'Thanks for registering', 'Find out what happens next and explore more YogaRise events.'],
   ...events.map(event => [`events/${event.slug}`, event.title, event.postponed ? `${event.title}. ${event.dateLabel}.` : event.description]),
   ['resources', 'Resources', 'Practical tools for life beyond the mat.'],
+  ['yoga-teacher-industry-survey/report', '2026 Yoga Industry Survey Findings', 'Explore what survey respondents told YogaRise about where they feel supported, what they need help with and what they’d like to see more of in the yoga industry.'],
   ['book-a-call', 'Book a call', 'Book a call with Valerie Saindon.'],
   ['become-a-speaker', 'Become a YogaRise Presenter', 'Share your expertise with the YogaRise community. Apply to present at events, workshops and education programs.'],
   ['contact', 'Contact', 'Get in touch with the YogaRise team. Send an enquiry or book a call with Valerie Saindon.'],

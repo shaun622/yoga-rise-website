@@ -8,7 +8,7 @@ import { registerDemoDraftPages, renderDemoPage, updateDemoDestinationLinks } fr
 const isDemo = (['yoga-rise-website.pages.dev', 'www.yogarise.com.au', 'yogarise.com.au', 'localhost', '127.0.0.1'].includes(location.hostname)
   || location.hostname.endsWith('.yoga-rise-website.pages.dev'))
   && !(location.hostname.endsWith('yogarise.com.au')
-    && location.pathname.startsWith('/yoga-teacher-industry-survey'));
+    && /^\/yoga-teacher-industry-survey(?:\/thank-you)?\/?$/.test(location.pathname));
 
 function replaceImage(selector, file, alt, dimensions = [768, 512]) {
   const image = document.querySelector(selector);
@@ -26,7 +26,7 @@ function updateFooter() {
   if (!navigation) return;
   const links = new Map([...navigation.querySelectorAll('a')]
     .map((link) => [link.getAttribute('href'), link]));
-  const general = ['/about/', '/events/', '/membership/', '/blog/', '/contact/', '/resources/'];
+  const general = ['/about/', '/events/', '/membership/', '/blog/', '/contact/', '/resources/', '/yoga-teacher-industry-survey/report/'];
   const contribute = ['/become-a-speaker/', '/become-a-partner/', '/become-a-brand-ambassador/', '/become-a-volunteer/'];
   // Reuse released links, with Contact immediately below Blog.
   if (![...general, ...contribute].every((path) => links.has(path))) return;

@@ -150,6 +150,50 @@ html[data-demo-site] .demo-landing-split {
 }
 html[data-demo-site] .demo-landing-split > * { min-width: 0; }
 html[data-demo-site] .demo-landing-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+html[data-demo-site] .survey-report-hero {
+  --demo-landing-image: url('/assets/demo-20260911/seated.webp');
+  min-height: 0;
+  gap: clamp(3rem, 6vw, 6rem);
+  background-image: linear-gradient(90deg, rgba(16, 4, 3, 0.94), rgba(16, 4, 3, 0.28)), var(--demo-landing-image);
+  background-position: center 46%;
+}
+html[data-demo-site] .survey-report-hero .demo-landing-intro { max-width: 43rem; }
+html[data-demo-site] .survey-report-actions { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
+html[data-demo-site] .survey-report-findings { background: #fff; }
+html[data-demo-site] .survey-report-findings h2 { max-width: 24ch; }
+html[data-demo-site] .survey-report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 4.25rem);
+  list-style: none;
+  margin: 2.5rem 0 1.5rem;
+  padding: 0;
+}
+html[data-demo-site] .survey-report-stats li { border-top: 1px solid #cbbcb0; padding-top: 1rem; }
+html[data-demo-site] .survey-report-number {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: #643e2a;
+  font-size: clamp(2.75rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+html[data-demo-site] .survey-report-note { color: #514942; font-size: 0.9rem; }
+html[data-demo-site] .survey-report-feature { align-items: center; background: #f1ece6; }
+html[data-demo-site] .survey-report-cover {
+  width: min(100%, 18rem);
+  height: auto;
+  justify-self: center;
+  border: 1px solid #cbbcb0;
+  box-shadow: 0 0.85rem 2rem rgba(27, 9, 7, 0.12);
+}
+@media (max-width: 640px) {
+  html[data-demo-site] .survey-report-hero {
+    background-image: linear-gradient(rgba(16, 4, 3, 0.71), rgba(16, 4, 3, 0.94)), var(--demo-landing-image);
+  }
+  html[data-demo-site] .survey-report-stats { grid-template-columns: minmax(0, 1fr); }
+  html[data-demo-site] .survey-report-cover { justify-self: start; }
+}
 html[data-demo-site] .demo-landing-lead { font-size: clamp(1.15rem, 1.5vw, 1.6rem); line-height: 1.45; }
 html[data-demo-site] .demo-landing-measure { max-width: 52rem; }
 html[data-demo-site] .demo-landing-dark { color: #fff; background: #1b0907; }

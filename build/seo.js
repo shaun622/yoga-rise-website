@@ -47,6 +47,7 @@ const pageImages = new Map([
   ['yoga-teacher-income-calculator/index.html', images.why],
   ['yogarise-marketing-health-check/index.html', images.why],
   ['yoga-teacher-industry-survey/index.html', images.seated],
+  ['yoga-teacher-industry-survey/report/index.html', images.seated],
   ['yoga-teacher-industry-survey/thank-you/index.html', images.seated],
   ['404.html', images.home],
 ]);

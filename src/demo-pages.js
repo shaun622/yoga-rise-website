@@ -2,12 +2,13 @@ import courses from './demo-pages/courses.html?raw';
 import events from './demo-pages/events.html?raw';
 import eventThankYou from './demo-pages/events/thank-you.html?raw';
 import resources from './demo-pages/resources.html?raw';
+import surveyReport from './demo-pages/yoga-teacher-industry-survey/report.html?raw';
 import booking from './demo-pages/book-a-call.html?raw';
 import presenter from './demo-pages/become-a-speaker.html?raw';
 import contact from './demo-pages/contact.html?raw';
 import { mountContactForm } from './contact-form.js';
 import { events as eventCatalogue } from '../content/events.js';
-import { mountEventReplay, mountEventSeries, mountEventsIndex, mountEventThankYou, renderEventsIndex, renderEventPage, renderEventThankYou } from './event-pages.js';
+import { mountVideoChapters, mountEventSeries, mountEventsIndex, mountEventThankYou, renderEventsIndex, renderEventPage, renderEventThankYou } from './event-pages.js';
 import { mountEventTickets } from './event-tickets.js';
 
 const pages = new Map([
@@ -16,6 +17,7 @@ const pages = new Map([
   ['/events/thank-you', { title: 'Thanks for registering', html: renderEventThankYou(eventThankYou) }],
   ...eventCatalogue.map(event => [`/events/${event.slug}`, { title: event.title, html: renderEventPage(event) }]),
   ['/resources', { title: 'Resources', html: resources }],
+  ['/yoga-teacher-industry-survey/report', { title: '2026 Yoga Industry Survey Findings', html: surveyReport }],
   ['/book-a-call', { title: 'Book a call', html: booking }],
   ['/become-a-speaker', { title: 'Become a YogaRise Presenter', html: presenter }],
   ['/contact', { title: 'Contact', html: contact }],
@@ -34,12 +36,13 @@ function loadBookingCalendar() {
   document.head.append(script);
 }
 
-function mountEventContent(path, main) {
+function mountPageContent(path, main) {
+  const video = main.querySelector('.event-replay');
+  if (video) mountVideoChapters(video);
   if (path === '/events') mountEventsIndex();
   else if (path === '/events/thank-you') mountEventThankYou();
   else if (path.startsWith('/events/')) {
     if (main.querySelector('[data-series-dates]')) mountEventSeries();
-    if (main.querySelector('.event-replay')) mountEventReplay();
     mountEventTickets();
   }
 }
@@ -56,7 +59,7 @@ export function renderDemoPage() {
   if (main.hasAttribute('data-ready-page')) {
     if (path === '/book-a-call') loadBookingCalendar();
     if (path === '/contact') mountContactForm();
-    mountEventContent(path, main);
+    mountPageContent(path, main);
     return true;
   }
 
@@ -87,7 +90,7 @@ export function renderDemoPage() {
     loadBookingCalendar();
   }
   if (path === '/contact') mountContactForm();
-  mountEventContent(path, main);
+  mountPageContent(path, main);
   // Native initial fragment navigation may run before this content exists.
   if (location.hash) {
     let fragment;

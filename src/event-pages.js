@@ -298,8 +298,7 @@ function renderReplay(event) {
   </section>`;
 }
 
-export function mountEventReplay() {
-  const replay = document.querySelector('.event-replay');
+export function mountVideoChapters(replay) {
   const player = replay.querySelector('iframe');
   replay.addEventListener('click', event => {
     const chapter = event.target.closest('[data-replay-start]');

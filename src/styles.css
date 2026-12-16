@@ -469,6 +469,33 @@ html[data-site-mode='live'] .hero-title {
   width: 100%;
 }
 
+.survey-report-notice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 1.5rem;
+  width: min(52rem, 100%);
+  margin: clamp(1.25rem, 4vw, 3rem) auto 0;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.survey-report-notice > span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.survey-report-notice:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.survey-report-notice + .survey-form-shell {
+  margin-top: 1rem;
+}
+
 .survey-form-shell {
   width: min(52rem, 100%);
   min-height: 34rem;

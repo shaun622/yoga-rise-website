@@ -195,7 +195,7 @@ test('Events and the online event share the supplied laptop image without replac
 });
 
 test('every released page has complete static, page-specific social and canonical metadata', () => {
-  assert.equal(pages.length, 23 + events.length);
+  assert.equal(pages.length, 24 + events.length);
   const titles = new Set();
   const descriptions = new Set();
   for (const [fileName, { source: html }] of pages) {
@@ -268,7 +268,7 @@ test('sharing image files exist with the declared WebP dimensions', () => {
 
 test('SEO updates preserve noindex, the sitemap boundary and unreleased pages', () => {
   const urls = [...bundle['sitemap.xml'].source.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 17 + events.length);
+  assert.equal(urls.length, 18 + events.length);
   assert.equal(new Set(urls).size, urls.length);
   for (const [fileName, { source: html }] of pages) {
     const noindex = /<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/.test(headOf(html));
@@ -276,6 +276,7 @@ test('SEO updates preserve noindex, the sitemap boundary and unreleased pages', 
     assert.equal(urls.includes(`${siteOrigin}${pagePath(fileName)}`), !protectedPages.has(fileName), fileName);
   }
   assert.ok(bundle['contact/index.html']);
+  assert.ok(urls.includes(`${siteOrigin}/yoga-teacher-industry-survey/report/`));
   assert.doesNotMatch(bundle['sitemap.xml'].source, /pages\.dev|elevate/);
   assert.match(read('public/robots.txt'), /Sitemap: https:\/\/www\.yogarise\.com\.au\/sitemap.xml/);
   assert.match(read('public/_headers'), /https:\/\/yoga-rise-website\.pages\.dev\/\*\s+X-Robots-Tag: noindex, nofollow/);
