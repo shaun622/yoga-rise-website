@@ -300,6 +300,13 @@ function renderReplay(event) {
 
 export function mountVideoChapters(replay) {
   const player = replay.querySelector('iframe');
+  // Allow articles to link to a published chapter without autoplaying the video.
+  const start = new URLSearchParams(location.search).get('start');
+  if (start && [...replay.querySelectorAll('[data-replay-start]')].some(link => link.dataset.replayStart === start)) {
+    const url = new URL(player.src);
+    url.searchParams.set('start', start);
+    player.src = url;
+  }
   replay.addEventListener('click', event => {
     const chapter = event.target.closest('[data-replay-start]');
     if (!chapter || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

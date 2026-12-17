@@ -36,7 +36,7 @@ function publishedArticles() {
 function articleImage(article, hero = false) {
   const sizes = hero
     ? '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 86vw, 784px'
-    : '(max-width: 640px) calc(100vw - 3rem), 43vw';
+    : '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 43vw, 30vw';
   return `<img class="${hero ? 'article-feature-image' : 'article-image'}" src="${escape(article.imageSrc)}" srcset="${escape(article.imageSrcSmall)} 768w, ${escape(article.imageSrc)} 1536w" sizes="${sizes}" width="${article.imageWidth}" height="${article.imageHeight}" alt="${escape(article.imageAlt)}" loading="${hero ? 'eager' : 'lazy'}" decoding="async" />`;
 }
 
@@ -50,19 +50,20 @@ function cards(posts) {
 }
 
 function renderBody(article) {
+  const byline = article.byline ? `<p class="article-byline"><em>${escape(article.byline)}</em></p>` : '';
   const cta = article.cta?.href
     ? `<a class="button button-dark" href="${escape(article.cta.href)}">${escape(article.cta.label)} <span aria-hidden="true">→</span></a>`
     : `<p class="article-cta-pending">${escape(article.cta.label)}<small>Link coming soon</small></p>`;
   return `<article class="article-detail">
-    <header class="article-heading"><p class="article-eyebrow">YogaRise insights</p><h1>${escape(article.title)}</h1><p>${escape(article.excerpt)}</p></header>
+    <header class="article-heading"><p class="article-eyebrow">YogaRise insights</p><h1>${escape(article.title)}</h1>${byline}<p>${escape(article.excerpt)}</p></header>
     ${articleImage(article, true)}
-    <div class="article-body">${article.body}<aside class="article-cta">${cta}</aside><a class="article-back" href="/blog/">← Back to articles</a></div>
+    <div class="article-body">${article.body}<aside class="article-cta">${cta}</aside>${article.afterCta ?? ''}<a class="article-back" href="/blog/">← Back to articles</a></div>
   </article>`;
 }
 
 function page(template, article, posts) {
-  const title = article ? `${article.title} | YogaRise` : 'Insights | YogaRise';
-  const description = article?.excerpt ?? 'Practical insights for building a sustainable yoga career.';
+  const title = article?.seoTitle ?? (article ? `${article.title} | YogaRise` : 'Insights | YogaRise');
+  const description = article?.metaDescription ?? article?.excerpt ?? 'Practical insights for building a sustainable yoga career.';
   const body = article ? renderBody(article)
     : `<header class="article-heading"><p class="article-eyebrow">YogaRise insights</p><h1>Ideas for your next step.</h1></header><div class="blog-list article-grid">${cards(posts)}</div>`;
   return template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
@@ -79,7 +80,7 @@ export function articlesPlugin() {
     transformIndexHtml(html, context) {
       if (context.path === '/' || context.path === '/index.html') {
         return html.replace(/<!-- latest-articles:start -->[\s\S]*?<!-- latest-articles:end -->/,
-          `<!-- latest-articles:start -->\n${cards(publishedArticles().slice(0, 4))}\n<!-- latest-articles:end -->`);
+          `<!-- latest-articles:start -->\n${cards(publishedArticles().slice(0, 3))}\n<!-- latest-articles:end -->`);
       }
       return html;
     },

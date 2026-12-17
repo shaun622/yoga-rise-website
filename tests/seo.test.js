@@ -45,6 +45,8 @@ function renderedSite() {
 }
 const bundle = renderedSite();
 const pages = Object.entries(bundle).filter(([name]) => name.endsWith('.html'));
+const publishedArticles = articles.filter(entry => entry.status === 'published')
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 test('survey report offers its reader and the original PDF as separate actions', () => {
   const path = 'yoga-teacher-industry-survey/report/';
@@ -211,8 +213,32 @@ test('Events and the online event share the supplied laptop image without replac
   assert.equal(events.find(event => event.edition === 'Sydney').image, '/assets/demo-20260911/events.webp');
 });
 
+test('the homepage features the three latest posts and the blog lists all posts in date order', () => {
+  const paths = publishedArticles.map(article => `/blog/${article.slug}/`);
+  for (const [name, expected] of [['index.html', paths.slice(0, 3)], ['blog/index.html', paths]]) {
+    const cards = [...bundle[name].source.matchAll(/<article class="article-card">\s*<h3><a href="([^"]+)"/g)];
+    assert.deepEqual(cards.map(card => card[1]), expected, name);
+  }
+});
+
+test('the marketing post links to Valerie’s replay chapter and published recommendations', () => {
+  const html = bundle['blog/marketing-your-yoga-classes/index.html'].source;
+  assert.match(html, /<h1>Marketing Your Yoga Classes: Connect the Way You Teach<\/h1>/);
+  assert.match(html, /<title>Marketing Your Yoga Classes: 3 Ways to Connect \| YogaRise<\/title>/);
+  assert.match(html, /By Valerie Saindon, yoga teacher and founder of YogaRise/);
+  assert.doesNotMatch(html, /Yes, this makes|Primary keyword|SEO title|Link coming soon/);
+  const article = html.match(/<article class="article-detail">([\s\S]+?)<\/article>/)[1];
+  for (const [, href] of article.matchAll(/href="([^"]+)"/g)) {
+    const url = new URL(href, siteOrigin);
+    assert.ok(bundle[url.pathname.slice(1) + 'index.html'], href);
+  }
+  const replay = events.find(event => event.replay?.videoId === 'jsyALxtRBmA');
+  const [seconds] = replay.replay.chapters.find(([, title]) => title.includes('Marketing That Connects'));
+  assert.ok(article.includes(`href="${eventPath(replay)}?start=${seconds}#replay"`));
+});
+
 test('every released page has complete static, page-specific social and canonical metadata', () => {
-  assert.equal(pages.length, 24 + events.length);
+  assert.equal(pages.length, 22 + events.length + publishedArticles.length);
   const titles = new Set();
   const descriptions = new Set();
   for (const [fileName, { source: html }] of pages) {
@@ -247,11 +273,11 @@ test('every released page has complete static, page-specific social and canonica
 });
 
 test('article previews use the article title, description and artwork rather than a shared hero', () => {
-  for (const article of articles.filter((entry) => entry.status === 'published')) {
+  for (const article of publishedArticles) {
     const html = bundle[`blog/${article.slug}/index.html`].source;
     assert.equal(meta(html, 'og:type'), 'article');
     assert.equal(meta(html, 'og:image'), `${siteOrigin}${article.imageSrc}`);
-    assert.equal(meta(html, 'og:description'), article.excerpt);
+    assert.equal(meta(html, 'og:description'), article.metaDescription ?? article.excerpt);
     assert.equal(Number(meta(html, 'og:image:width')), article.imageWidth);
     assert.equal(Number(meta(html, 'og:image:height')), article.imageHeight);
   }
@@ -285,7 +311,7 @@ test('sharing image files exist with the declared WebP dimensions', () => {
 
 test('SEO updates preserve noindex, the sitemap boundary and unreleased pages', () => {
   const urls = [...bundle['sitemap.xml'].source.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 18 + events.length);
+  assert.equal(urls.length, 16 + events.length + publishedArticles.length);
   assert.equal(new Set(urls).size, urls.length);
   for (const [fileName, { source: html }] of pages) {
     const noindex = /<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/.test(headOf(html));

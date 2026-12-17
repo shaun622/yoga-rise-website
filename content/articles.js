@@ -1,6 +1,105 @@
 // Published articles feed both the homepage and the generated article pages.
-// Dates are preview publication dates; confirm before the full website launch.
 export const articles = [
+  {
+    slug: 'marketing-your-yoga-classes',
+    title: 'Marketing Your Yoga Classes: Connect the Way You Teach',
+    seoTitle: 'Marketing Your Yoga Classes: 3 Ways to Connect | YogaRise',
+    metaDescription: 'Learn how to market your yoga classes with a personal approach. Speak to students’ needs, show your personality and make it easier for people to book.',
+    date: '2026-12-17',
+    status: 'published',
+    imageSrc: '/assets/marketing-your-yoga-classes.webp',
+    imageSrcSmall: '/assets/marketing-your-yoga-classes-768.webp',
+    imageWidth: 1536,
+    imageHeight: 1024,
+    imageAlt: 'Illustration of a yoga teacher guiding students through a side stretch in a sunlit studio',
+    excerpt: 'Bring the connection you create in class into your marketing. Explore three simple principles: personalise, personify and promote.',
+    source: 'https://docs.google.com/document/d/1rplgTw4ui6SSQBxbS6nvRYOpU4QTAaUO1feKmXU78Hg/edit',
+    byline: 'By Valerie Saindon, yoga teacher and founder of YogaRise',
+    cta: { label: 'Explore YogaRise events', href: '/events/' },
+    body: `
+      <p class="article-lead">You’ve planned a class you’re excited to teach. You know what you want to share and how it could support your students.</p>
+      <p>Then you sit down to promote it.</p>
+      <p><em>“Join me for yoga this Tuesday. All levels welcome.”</em></p>
+      <p>There’s nothing wrong with that invitation. But does it give someone enough to recognise that this class could be for them?</p>
+      <p>As yoga teachers, we already know something about connection. We notice who’s in the room, listen to what people need and adapt how we communicate.</p>
+      <p>Those skills have a place in our marketing too.</p>
+      <p>At our first YogaRise Industry Connect, I shared a simple approach: <strong>personalise, personify and promote.</strong> Here’s how you can use it to help the right people find your classes and feel comfortable taking the next step.</p>
+      <h2>1. Personalise: Speak to the person you want to reach</h2>
+      <p>When you plan a class, you consider the people you’re teaching. Your marketing deserves the same attention.</p>
+      <p>What are they hoping for? What might they be wondering before booking? What could make them hesitate?</p>
+      <p>Someone considering an arm-balancing workshop might be curious about crow pose but worried about face planting. Someone returning after a long break might wonder whether they’ll keep up.</p>
+      <p>You can acknowledge those thoughts in your invitation.</p>
+      <p>For example:</p>
+      <p><strong>“Join my beginner arm-balancing workshop. We’ll explore inversions.”</strong></p>
+      <p>Could become:</p>
+      <p><strong>“Ever tried crow pose and worried you’d face-plant? In this beginner workshop, we’ll explore balance step by step, with options to help you build confidence.”</strong></p>
+      <p>The second version gives someone more to recognise. It helps them picture what they’ll learn and how you’ll support them.</p>
+      <p>The same applies to a gentler offering.</p>
+      <p><strong>“Slow flow yoga. Tuesday evenings. All levels welcome.”</strong></p>
+      <p>Could become:</p>
+      <p><strong>“Looking for a gentle way to get moving again? Join a slower-paced class with time to explore each movement and options to suit where you’re at.”</strong></p>
+      <p>You don’t need to guess what people are thinking. Listen to the questions students ask before class, in enquiries and after workshops. Their words can help you explain your offering more clearly.</p>
+      <p><strong>Before your next post, ask: What might this person need to hear before they feel comfortable joining?</strong></p>
+      <h2>2. Personify: Bring more of you into your marketing</h2>
+      <p>Think about a yoga teacher you keep going back to. What draws you to their class?</p>
+      <p>Their knowledge and experience matter. But so does the personality they bring into the room. How they set and hold the space. How they make you laugh. How they encourage you beyond your comfort zone while helping you feel supported. How they build their classes slightly differently.</p>
+      <p>Those qualities are part of why people choose you too. <strong>Give them room in your marketing.</strong></p>
+      <p>Show your smiling face. Let people hear your voice. Be proud of your accent. Share your experience, but also the things you’re still figuring out.</p>
+      <p>It took me a long time to understand this: I didn’t need to present myself as the perfect yoga teacher to have something valuable to offer.</p>
+      <p>You can share a pose you’re working on, something that challenged you or a lesson that changed how you teach. Those moments give people a fuller picture of the person they’ll meet in class.</p>
+      <p>Choose what you feel comfortable sharing. A little humour, an honest reflection or a glimpse of your own learning can help someone feel more at ease about theirs.</p>
+      <p><strong>Ask yourself: Can people get a sense of me through my marketing, or could these words belong to any yoga teacher?</strong></p>
+      <h2>3. Promote: Give yourself permission to keep inviting people</h2>
+      <p>You’ve posted about your workshop a few times. You know the date, the details and exactly what you’ve said about it.</p>
+      <p>It can start to feel repetitive.</p>
+      <p>But your future students may have missed those invitations. They might have seen one while distracted, meant to check their calendar or needed more information before deciding.</p>
+      <p><strong>My rule of thumb: if you’re not a little sick of hearing yourself talk about your offering, you probably haven’t promoted it enough.</strong></p>
+      <p>That’s your cue to keep inviting people. Bring the first two Ps with you: <strong>personalise the message to your students and let your personality come through.</strong></p>
+      <p>Each invitation can explore a different reason to join or answer a question:</p>
+      <ul>
+        <li>Who is this class or workshop for?</li>
+        <li>What will they experience or learn?</li>
+        <li>What might make them hesitate?</li>
+        <li>How will you support them?</li>
+      </ul>
+      <p>For an arm-balancing workshop, one post might acknowledge the fear of falling. Another could show you practising, wobbling and laughing along the way. A third might explain how you’ll guide beginners through their first steps.</p>
+      <p>You’re giving people more opportunities to recognise themselves in your offering and get to know your approach.</p>
+      <p>Keep the date, location and booking instructions easy to find each time, so someone discovering it for the first time has what they need.</p>
+      <h2>4. Make the next step easy</h2>
+      <p>Once someone is interested, check how straightforward it is to join.</p>
+      <p>Can they quickly find the date, time, location and price? Is it clear whether the class suits their experience? Do they know what to bring?</p>
+      <p>Then tell them exactly how to book.</p>
+      <p>“Book through the link in our bio” is clearer than “Get involved”. If you’re taking enquiries by message, explain what to send and what happens next.</p>
+      <p>Try following the booking process yourself on your phone. Notice where you have to search, guess or wait.</p>
+      <p>The systems behind your marketing can make this easier for you too. Keep your event details in one place, reuse a simple promotional template and choose a channel you can show up on consistently.</p>
+      <h2>Try it with one offering</h2>
+      <p>Pick one class or workshop you’d like more people to discover.</p>
+      <p>Write down:</p>
+      <ul>
+        <li><strong>The person:</strong> Who would benefit from this?</li>
+        <li><strong>The hesitation:</strong> What might stop them joining?</li>
+        <li><strong>Your approach:</strong> How will you support them?</li>
+        <li><strong>The invitation:</strong> What do they need to do next?</li>
+      </ul>
+      <p>Use those answers to write a short invitation in your own voice.</p>
+      <p>You don’t need to fit every detail into every post.</p>
+      <p><strong>Your care for students already shapes how you teach. Let it shape how you invite them into the room too.</strong></p>
+      <h2>Keep learning with YogaRise</h2>
+      <p>Watch my <strong>Marketing That Connects</strong> presentation in the YogaRise Industry Connect replay:</p>
+      <a class="button button-dark" href="/events/the-yoga-industry-connect-online/?start=2419#replay">Watch the replay <span aria-hidden="true">→</span></a>
+      <p>For more support with the business of teaching yoga, explore our upcoming events and community gatherings.</p>
+    `,
+    afterCta: `
+      <h2>About the author</h2>
+      <p>Valerie Saindon is a yoga teacher, marketing strategist, business mentor, Associate Neuroplastician and founder of YogaRise. With over 20 years of experience teaching movement, she combines business knowledge and coaching to help yoga professionals build sustainable careers and businesses.</p>
+      <h2>You Might Also Enjoy</h2>
+      <ul>
+        <li><a href="/events/building-a-sustainable-yoga-business/">Building a Sustainable Yoga Business</a> with Valerie Saindon</li>
+        <li><a href="/events/beyond-the-mat-wellbeing-brand/">Beyond the Mat: Differentiating Your Wellbeing Brand for Sustainable Growth</a> with Emma Scott</li>
+        <li><a href="/blog/what-does-your-yoga-career-actually-earn-you/">What Does Your Yoga Career Actually Earn You?</a></li>
+      </ul>
+    `,
+  },
   {
     slug: 'what-does-your-yoga-career-actually-earn-you',
     title: 'What Does Your Yoga Career Actually Earn You?',
