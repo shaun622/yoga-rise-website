@@ -1,3 +1,21 @@
+// A guest post can provide its own author object with the same fields.
+export const defaultAuthor = {
+  name: 'Valerie Saindon',
+  portrait: '/assets/valerie-original-20261020.webp',
+  bio: 'Valerie Saindon is a yoga teacher, marketing strategist, business mentor, Associate Neuroplastician and founder of YogaRise. With over 20 years of experience teaching movement, she combines business knowledge and coaching to help yoga professionals build sustainable careers and businesses.',
+};
+
+// Fill the last recommendation until there are three other published posts.
+export const surveyReportCard = {
+  href: '/yoga-teacher-industry-survey/report/',
+  title: 'What Yoga Teachers Need After Training',
+  imageSrc: '/assets/demo-20260911/industry.webp',
+  imageWidth: 768,
+  imageHeight: 512,
+  imageAlt: 'Illustration of a speaker addressing a yoga industry audience',
+  excerpt: 'Explore findings from 126 survey responses on professional support, sustainable careers and what yoga teachers want from the industry.',
+};
+
 // Published articles feed both the homepage and the generated article pages.
 export const articles = [
   {
@@ -88,16 +106,6 @@ export const articles = [
       <p>Watch my <strong>Marketing That Connects</strong> presentation in the YogaRise Industry Connect replay:</p>
       <a class="button button-dark" href="/events/the-yoga-industry-connect-online/?start=2419#replay">Watch the replay <span aria-hidden="true">→</span></a>
       <p>For more support with the business of teaching yoga, explore our upcoming events and community gatherings.</p>
-    `,
-    afterCta: `
-      <h2>About the author</h2>
-      <p>Valerie Saindon is a yoga teacher, marketing strategist, business mentor, Associate Neuroplastician and founder of YogaRise. With over 20 years of experience teaching movement, she combines business knowledge and coaching to help yoga professionals build sustainable careers and businesses.</p>
-      <h2>You Might Also Enjoy</h2>
-      <ul>
-        <li><a href="/events/building-a-sustainable-yoga-business/">Building a Sustainable Yoga Business</a> with Valerie Saindon</li>
-        <li><a href="/events/beyond-the-mat-wellbeing-brand/">Beyond the Mat: Differentiating Your Wellbeing Brand for Sustainable Growth</a> with Emma Scott</li>
-        <li><a href="/blog/what-does-your-yoga-career-actually-earn-you/">What Does Your Yoga Career Actually Earn You?</a></li>
-      </ul>
     `,
   },
   {

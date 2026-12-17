@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import { activeContentPages } from '../content/page-release.js';
-import { articles } from '../content/articles.js';
+import { articles, defaultAuthor, surveyReportCard } from '../content/articles.js';
 import { events, eventPath } from '../content/events.js';
 import { renderEventPage, renderEventsIndex } from '../src/event-pages.js';
 import { contentPagesPlugin } from '../build/content-pages-plugin.js';
@@ -221,7 +221,32 @@ test('the homepage features the three latest posts and the blog lists all posts 
   }
 });
 
-test('the marketing post links to Valerie’s replay chapter and published recommendations', () => {
+test('all article pages include a portrait, bio and three distinct published recommendations', () => {
+  for (const article of publishedArticles) {
+    const html = bundle[`blog/${article.slug}/index.html`].source;
+    const author = article.author ?? defaultAuthor;
+    assert.equal(html.match(/>About the author<\/h2>/g)?.length, 1);
+    assert.ok(html.includes(`src="${author.portrait}" alt="${author.name}"`));
+    assert.ok(html.includes(author.bio));
+    assert.equal(html.match(/>You Might Also Enjoy<\/h2>/g)?.length, 1);
+    assert.match(html, /class="article-back" href="\/blog\/"/);
+    const related = html.match(/<section class="article-related"[\s\S]*?<\/section>/)[0];
+    const cards = [...related.matchAll(/<article class="article-card">([\s\S]*?)<\/article>/g)];
+    const expected = publishedArticles.filter(post => post.slug !== article.slug)
+      .map(post => `/blog/${post.slug}/`).concat(surveyReportCard.href).slice(0, 3);
+    assert.equal(cards.length, expected.length);
+    for (const [index, [, card]] of cards.entries()) {
+      const path = expected[index];
+      assert.ok(bundle[path.slice(1) + 'index.html'], path);
+      assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(link => link[1]), [path, path]);
+      assert.match(card, /class="article-image"/);
+      assert.match(card, /<p>.+<\/p>/);
+      assert.match(card, />Read more<\/a>/);
+    }
+  }
+});
+
+test('the marketing post links to Valerie’s replay chapter', () => {
   const html = bundle['blog/marketing-your-yoga-classes/index.html'].source;
   assert.match(html, /<h1>Marketing Your Yoga Classes: Connect the Way You Teach<\/h1>/);
   assert.match(html, /<title>Marketing Your Yoga Classes: 3 Ways to Connect \| YogaRise<\/title>/);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { articles } from '../content/articles.js';
+import { articles, defaultAuthor, surveyReportCard } from '../content/articles.js';
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -37,19 +37,28 @@ function articleImage(article, hero = false) {
   const sizes = hero
     ? '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 86vw, 784px'
     : '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 43vw, 30vw';
-  return `<img class="${hero ? 'article-feature-image' : 'article-image'}" src="${escape(article.imageSrc)}" srcset="${escape(article.imageSrcSmall)} 768w, ${escape(article.imageSrc)} 1536w" sizes="${sizes}" width="${article.imageWidth}" height="${article.imageHeight}" alt="${escape(article.imageAlt)}" loading="${hero ? 'eager' : 'lazy'}" decoding="async" />`;
+  const responsive = article.imageSrcSmall
+    ? ` srcset="${escape(article.imageSrcSmall)} 768w, ${escape(article.imageSrc)} ${article.imageWidth}w" sizes="${sizes}"`
+    : '';
+  return `<img class="${hero ? 'article-feature-image' : 'article-image'}" src="${escape(article.imageSrc)}"${responsive} width="${article.imageWidth}" height="${article.imageHeight}" alt="${escape(article.imageAlt)}" loading="${hero ? 'eager' : 'lazy'}" decoding="async" />`;
 }
 
 function cards(posts) {
-  return posts.map((article) => `<article class="article-card">
-    <h3><a href="${articleUrl(article)}">${escape(article.title)}</a></h3>
-    ${articleImage(article)}
-    <p>${escape(article.excerpt)}</p>
-    <a class="button button-small button-dark" href="${articleUrl(article)}" aria-label="Read ${escape(article.title)}">Read more</a>
-  </article>`).join('\n');
+  return posts.map((article) => {
+    const href = escape(article.href ?? articleUrl(article));
+    return `<article class="article-card">
+      <h3><a href="${href}">${escape(article.title)}</a></h3>
+      ${articleImage(article)}
+      <p>${escape(article.excerpt)}</p>
+      <a class="button button-small button-dark" href="${href}" aria-label="Read ${escape(article.title)}">Read more</a>
+    </article>`;
+  }).join('\n');
 }
 
-function renderBody(article) {
+function renderBody(article, posts) {
+  const related = posts.filter(post => post.slug !== article.slug).slice(0, 3);
+  if (related.length < 3) related.push(surveyReportCard);
+  const author = article.author ?? defaultAuthor;
   const byline = article.byline ? `<p class="article-byline"><em>${escape(article.byline)}</em></p>` : '';
   const cta = article.cta?.href
     ? `<a class="button button-dark" href="${escape(article.cta.href)}">${escape(article.cta.label)} <span aria-hidden="true">→</span></a>`
@@ -57,14 +66,26 @@ function renderBody(article) {
   return `<article class="article-detail">
     <header class="article-heading"><p class="article-eyebrow">YogaRise insights</p><h1>${escape(article.title)}</h1>${byline}<p>${escape(article.excerpt)}</p></header>
     ${articleImage(article, true)}
-    <div class="article-body">${article.body}<aside class="article-cta">${cta}</aside>${article.afterCta ?? ''}<a class="article-back" href="/blog/">← Back to articles</a></div>
-  </article>`;
+    <div class="article-body">${article.body}<aside class="article-cta">${cta}</aside></div>
+    <section class="article-author" aria-labelledby="article-author-title">
+      <h2 id="article-author-title">About the author</h2>
+      <span class="article-author-portrait">
+        <img src="${escape(author.portrait)}" alt="${escape(author.name)}" width="128" height="128" loading="lazy" decoding="async" />
+      </span>
+      <p>${escape(author.bio)}</p>
+    </section>
+  </article>
+  <section class="article-related" aria-labelledby="article-related-title">
+    <h2 id="article-related-title">You Might Also Enjoy</h2>
+    <div class="article-grid">${cards(related)}</div>
+  </section>
+  <div class="article-return"><a class="article-back" href="/blog/">← Back to articles</a></div>`;
 }
 
 function page(template, article, posts) {
   const title = article?.seoTitle ?? (article ? `${article.title} | YogaRise` : 'Insights | YogaRise');
   const description = article?.metaDescription ?? article?.excerpt ?? 'Practical insights for building a sustainable yoga career.';
-  const body = article ? renderBody(article)
+  const body = article ? renderBody(article, posts)
     : `<header class="article-heading"><p class="article-eyebrow">YogaRise insights</p><h1>Ideas for your next step.</h1></header><div class="blog-list article-grid">${cards(posts)}</div>`;
   return template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace('content="__ARTICLE_DESCRIPTION__"', `content="${escape(description)}"`)
