@@ -35,7 +35,7 @@ function publishedArticles() {
 
 function articleImage(article, hero = false) {
   const sizes = hero
-    ? '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 86vw, 784px'
+    ? '(max-width: 640px) calc(100vw - 3rem), min(86vw, 76rem)'
     : '(max-width: 640px) calc(100vw - 3rem), (max-width: 980px) 43vw, 30vw';
   const responsive = article.imageSrcSmall
     ? ` srcset="${escape(article.imageSrcSmall)} 768w, ${escape(article.imageSrc)} ${article.imageWidth}w" sizes="${sizes}"`
