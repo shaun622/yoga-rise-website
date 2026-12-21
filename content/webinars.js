@@ -163,7 +163,6 @@ export const webinars = [
         'The numbers behind it all, so the retreat is sustainable for you and affordable for your guests',
       ],
       'How do you bring all of that together? What makes a retreat feel thoughtful and cohesive? And what makes people want to come back?',
-      'Choosing a venue and planning your classes are important starting points. Running a retreat also means thinking like an event coordinator, not only a teacher, and considering how the whole experience will feel for the people attending.',
       'Drawing on 20 years of leading and hosting sell-out retreats around Europe, Tashi will share what she wishes she’d known at the start, and a few things she wouldn’t do again.',
       'The focus is on designing and delivering a meaningful retreat experience, rather than marketing tactics or how to sell places.',
     ],
