@@ -5,6 +5,7 @@ const sharedFaqs = [
 ];
 
 const standardTime = '12:00 pm to 1:00 pm AEDT';
+const retreatTitle = 'Retreat Know-How: What I Wish I’d Known Before I Started';
 const cameraFaq = ['Do I need to have my camera on?', 'We encourage cameras during the whole event to help make conversations more personal.'];
 
 export const webinars = [
@@ -126,6 +127,82 @@ export const webinars = [
         ['Do I need to be confident with technology?', 'No. This session is about understanding which systems could support your business. You’re welcome whether you’re starting from scratch or reviewing tools you already use.'],
         ['Will we cover AI?', 'Nic will briefly touch on how AI can support everyday admin, alongside booking systems, bookkeeping and other practical tools.'],
         ['Do I need to buy any software?', 'No purchase is required to attend. The session will help you consider which tools suit your needs and when paying for a system could make sense.'],
+      ],
+    },
+  },
+  {
+    slug: 'retreat-know-how',
+    title: retreatTitle,
+    displayTitle: retreatTitle.replace('-', '\u2011'),
+    subtitle: 'The real work behind a retreat that runs well and refills',
+    date: '2027-03-10',
+    startsAt: '2027-03-10T12:00:00+11:00',
+    endsAt: '2027-03-10T13:00:00+11:00',
+    day: '10',
+    month: 'Mar',
+    dateLabel: 'Wednesday 10 March 2027',
+    shortDate: '10 March 2027',
+    description: 'Join YogaRise and Tashi Dawa to explore the decisions and details behind a retreat people remember, value and look forward to experiencing again.',
+    excerpt: 'From choosing a venue to pricing and planning the day, learn what Tashi Dawa wishes she’d known before hosting her first yoga retreat.',
+    cardImagePosition: '50% 12%',
+    checkout: {
+      slug: 'retreat-know-how-what-i-wish-i-d-known-before-i-started',
+      url: 'https://events.humanitix.com/retreat-know-how-what-i-wish-i-d-known-before-i-started/tickets',
+    },
+    introductionTitle: 'A thoughtful experience, from beginning to end',
+    introduction: [
+      'A yoga retreat is far more than some yoga classes in a beautiful location. As a retreat leader, your work is less about teaching classes and more about curating the experience of a group of like-minded people for a few days.',
+      'That experience is shaped by a lot more than the timetable.',
+      [
+        'The venue and how well it suits your group',
+        'The rhythm of the schedule and how much space there is to rest',
+        'The welcome people receive, from the first email to the first meal to the follow-up email when they return home',
+        'The food, the spaces, the teeniest of practical details',
+        'The team around you',
+        'The opportunities you create for connection',
+        'The numbers behind it all, so the retreat is sustainable for you and affordable for your guests',
+      ],
+      'How do you bring all of that together? What makes a retreat feel thoughtful and cohesive? And what makes people want to come back?',
+      'Choosing a venue and planning your classes are important starting points. Running a retreat also means thinking like an event coordinator, not only a teacher, and considering how the whole experience will feel for the people attending.',
+      'Drawing on 20 years of leading and hosting sell-out retreats around Europe, Tashi will share what she wishes she’d known at the start, and a few things she wouldn’t do again.',
+      'The focus is on designing and delivering a meaningful retreat experience, rather than marketing tactics or how to sell places.',
+    ],
+    webinar: {
+      splitFacilitatorLayout: true,
+      topics: [
+        ['The offering', 'We’ll look at three scenarios and discuss the aims and realistic expectations of each.'],
+        ['Venues', 'How to find the right venue, what to ask before you commit and how to work with the venue once you have.'],
+        ['Costing and pricing', 'A straightforward look at the numbers, so your retreat is sustainable for you and fair for your guests.'],
+        ['Staffing your retreat', 'Hosting, catering, therapists and volunteers, including how a half-paid, half-volunteer team can work.'],
+        ['Schedules that work', 'The difference between a rhythm that feels spacious and one that feels too busy.'],
+      ],
+      takeaways: [
+        'A clearer understanding of what makes a retreat feel cohesive, considered and worth returning to.',
+        'You’ll leave with questions to guide your planning, practical ideas to apply to your guest experience and a fresh perspective on how each part of a retreat contributes to the whole.',
+        'Whether you’re developing your first retreat or refining an established offering, this session will help you consider what to keep, what to simplify and where greater care could make a difference.',
+      ],
+      audience: [
+        'Yoga teachers and retreat facilitators who want to create meaningful, well-considered experiences for their guests.',
+        'You’re welcome whether you’re exploring your first retreat, preparing to host one or looking to improve retreats you already run.',
+      ],
+      facilitator: {
+        name: 'Tashi Dawa',
+        role: 'Yoga teacher and international retreat host',
+        image: '/assets/tashi-dawa-retreat.webp',
+        width: 1080,
+        height: 1080,
+        bio: [
+          'Tashi is an Australian yoga teacher who has been teaching since 2004. She is based in Australia from November to March teaching in northern NSW and spends the rest of the year in Europe, where she leads international retreats and workshops and mentors new teachers.',
+          'From 2006, Tashi divided her time between teaching in Europe and training in India. For the 10 years before the pandemic, she taught up to 30 retreats a year, both for herself and for some of Europe’s most successful retreat companies.',
+          'Since 2020 she has gone completely solo and now leads up to 16 retreats a year. Her retreats regularly book out, and guests keep coming back.',
+        ],
+      },
+      invitation: 'Join Tashi to explore how to plan a retreat your guests will want to return to.',
+      faqs: [
+        ['Is this about marketing or selling a retreat?', 'A great retreat experience gives you a strong foundation to market from. This session focuses on creating that experience through thoughtful planning, structure and care. We’ll keep the emphasis on building a retreat people value and want to return to.'],
+        ['Is this suitable if I’ve never hosted a retreat?', 'Yes. The session will offer useful considerations for planning your first retreat, as well as perspectives for teachers who already run them.'],
+        ['Do I need a retreat already planned?', 'No. You can come with an existing retreat, an early idea or simply an interest in hosting one in the future.'],
+        ['Does this cover insurance and legal advice?', 'Tashi will share what she has learned and the questions to ask. This isn’t legal, tax or insurance advice, so check the details for your own situation with a professional.'],
       ],
     },
   },

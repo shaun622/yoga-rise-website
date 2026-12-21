@@ -158,6 +158,22 @@ test('event ticket anchors resolve to one checkout and only supplied event codes
   }
 });
 
+test('Retreat Know-How pairs Tashi’s webinar with its own free checkout and Sydney calendar times', () => {
+  const path = 'events/retreat-know-how/';
+  const checkout = 'retreat-know-how-what-i-wish-i-d-known-before-i-started';
+  const html = bundle[path + 'index.html'].source;
+  assert.match(html, /Tashi Dawa/);
+  assert.match(html, /Wednesday 10 March 2027/);
+  assert.match(html, /12:00 pm to 1:00 pm AEDT/);
+  assert.match(html, /Register for free/);
+  assert.ok(html.includes(`data-checkout="${checkout}"`));
+  assert.ok(html.includes(`href="https://events.humanitix.com/${checkout}/tickets"`));
+  assert.equal(meta(html, 'og:image'), `${siteOrigin}/assets/tashi-dawa-retreat.webp`);
+  const calendar = bundle[path + 'calendar.ics'].source;
+  assert.match(calendar, /DTSTART:20270310T010000Z/);
+  assert.match(calendar, /DTEND:20270310T020000Z/);
+});
+
 test('Sydney postponement reaches the listing, confirmations and cross-links without offering stale tickets or a calendar', () => {
   const sydney = events.find(event => event.edition === 'Sydney');
   assert.equal(sydney.dateLabel, 'Postponed to 2027, date TBA');

@@ -122,6 +122,9 @@ html[data-demo-site] .event-programme-link { display: inline-flex; align-items: 
 html[data-demo-site] .event-section-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 7vw, 8rem); }
 html[data-demo-site] .event-section-layout > * { min-width: 0; }
 html[data-demo-site] .event-prose { max-width: 45rem; }
+html[data-demo-site] .event-prose ul { padding-left: 1.25rem; margin-block: 1rem 1.5rem; }
+html[data-demo-site] .event-prose li + li { margin-top: 0.5rem; }
+html[data-demo-site] .event-prose li::marker { color: #825940; }
 html[data-demo-site] .event-introduction, html[data-demo-site] .event-learning, html[data-demo-site] .event-about { background: #fff; }
 html[data-demo-site] .event-benefits, html[data-demo-site] .event-tickets { background: #eee8e1; }
 html[data-demo-site] .event-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 5rem); margin-top: 3rem; }

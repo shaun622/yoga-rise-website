@@ -4,7 +4,9 @@ import { industryConnect } from '../content/industry-connect.js';
 const escape = (text) => String(text).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
-const paragraphs = (items) => items.map(text => `<p>${escape(text)}</p>`).join('');
+const paragraphs = (items) => items.map(item => Array.isArray(item)
+  ? `<ul>${item.map(text => `<li>${escape(text)}</li>`).join('')}</ul>`
+  : `<p>${escape(item)}</p>`).join('');
 const arrow = '<span aria-hidden="true">→</span>';
 const priceLabel = (event) => event.price === 0 ? 'Free' : `$${event.price}`;
 const bookingLabel = (event) => {
