@@ -278,8 +278,23 @@ test('the marketing post links to Valerie’s replay chapter', () => {
   assert.ok(article.includes(`href="${eventPath(replay)}?start=${seconds}#replay"`));
 });
 
+test('Yoga Marketing Foundation is listed on Courses with school options, direct calendar links and distinct sharing copy', () => {
+  const page = bundle['yoga-marketing-foundation/index.html'].source;
+  assert.match(bundle['courses/index.html'].source, /href="\/yoga-marketing-foundation\/"/);
+  assert.match(page, /<title>Marketing Education for Yoga Teacher Training \| YogaRise<\/title>/);
+  assert.equal(meta(page, 'description'), 'Add practical marketing education to your yoga teacher training. Explore free introductory sessions, recorded learning and live workshops with YogaRise.');
+  assert.equal(meta(page, 'og:title'), 'Yoga Marketing Foundation | Support Your Trainees’ Next Steps');
+  assert.equal(meta(page, 'og:description'), 'Help trainees clarify their message, promote their teaching and build a practical marketing plan. Flexible options for training providers.');
+  assert.equal(page.match(/href="\/book-a-call\/#book-now"/g)?.length, 5);
+  assert.match(bundle['book-a-call/index.html'].source, /id="book-now"/);
+  assert.match(page, /href="https:\/\/omnitide\.com\.au\/testimonials\/"/);
+  assert.equal(page.match(/<blockquote>/g)?.length, 3);
+  assert.equal(page.match(/<details>/g)?.length, 8);
+  assert.doesNotMatch(page, /\[Enquire now\]|\[Insert approved|Page 2: Omnitide/);
+});
+
 test('every released page has complete static, page-specific social and canonical metadata', () => {
-  assert.equal(pages.length, 22 + events.length + publishedArticles.length);
+  assert.equal(pages.length, 23 + events.length + publishedArticles.length);
   const titles = new Set();
   const descriptions = new Set();
   for (const [fileName, { source: html }] of pages) {
@@ -352,7 +367,7 @@ test('sharing image files exist with the declared WebP dimensions', () => {
 
 test('SEO updates preserve noindex, the sitemap boundary and unreleased pages', () => {
   const urls = [...bundle['sitemap.xml'].source.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 16 + events.length + publishedArticles.length);
+  assert.equal(urls.length, 17 + events.length + publishedArticles.length);
   assert.equal(new Set(urls).size, urls.length);
   for (const [fileName, { source: html }] of pages) {
     const noindex = /<meta\b[^>]*name="robots"[^>]*content="noindex, nofollow"/.test(headOf(html));

@@ -19,7 +19,7 @@ test('every Valerie portrait in page and shared-partial source uses the shared c
       placements.push(name.replaceAll('\\', '/'));
     }
   }
-  assert.deepEqual(placements.sort(), ['about/index.html', 'build/site-team.html', 'expo/index.html']);
+  assert.deepEqual(placements.sort(), ['about/index.html', 'build/site-team.html', 'expo/index.html', 'yoga-marketing-foundation/index.html']);
 });
 
 test('event speaker portraits use the supplied original Valerie photo', () => {

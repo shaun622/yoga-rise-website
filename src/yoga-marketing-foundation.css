@@ -1,0 +1,116 @@
+/* Keep the shared YogaRise typography, page gutters and navigation. */
+.foundation {
+  --foundation-line: #c6bdb6;
+  --foundation-accent: #825940;
+  --foundation-gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+.foundation .demo-landing-section { font-weight: 400; }
+.foundation :is(h2, h3) { text-wrap: balance; }
+.foundation h3 { margin: 0; font-size: clamp(1.25rem, 1.7vw, 1.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
+.foundation .button { gap: 1.25rem; text-align: left; font-weight: 500; }
+.foundation .button span { font-size: 1.15rem; line-height: 1; }
+.foundation .demo-eyebrow { color: var(--foundation-accent); }
+html[data-demo-site] .foundation .demo-landing-section p:last-child { margin-bottom: 0; }
+
+html[data-demo-site] .foundation-hero {
+  --demo-landing-image: url('/assets/demo-20260911/partner-hero.webp');
+  min-height: 0;
+  gap: clamp(3rem, 5vw, 6rem);
+  background-image: linear-gradient(rgba(21, 7, 4, 0.55), transparent 20%),
+    linear-gradient(90deg, rgba(21, 7, 4, 0.89), rgba(21, 7, 4, 0.57) 46%, rgba(21, 7, 4, 0.06) 80%), var(--demo-landing-image);
+  background-position: 62% 38%;
+}
+.foundation-hero .demo-eyebrow { color: #f4ddd0; }
+html[data-demo-site] .foundation-hero .demo-landing-intro { max-width: 39rem; }
+html[data-demo-site] .foundation-hero h1 { max-width: 13ch; font-size: clamp(2.6rem, 5.4vw, 5.75rem); line-height: 1; letter-spacing: -0.055em; }
+html[data-demo-site] .foundation-hero .demo-landing-lead { font-size: clamp(1.25rem, 1.65vw, 1.7rem); letter-spacing: -0.025em; }
+.foundation-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; }
+html[data-demo-site] .foundation-actions .button { margin: 0; color: var(--brown); background: white; border-color: white; }
+html[data-demo-site] .foundation-actions .button:is(:hover, :focus-visible) { background: #efe1d5; border-color: #efe1d5; }
+.foundation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.foundation-link:is(:hover, :focus-visible) { box-shadow: inset 0 -2px currentColor; }
+
+.foundation-intro, .foundation-formats, .foundation-facilitator, .foundation-faq { background: white; }
+.foundation-questions, .foundation-benefits ul, .foundation-learning { list-style: none; margin: 0; padding: 0; }
+.foundation-questions { border-left: 2px solid var(--foundation-accent); margin-block: 1.75rem; padding-left: 1.4rem; font-size: 1.1em; font-weight: 500; letter-spacing: -0.02em; }
+.foundation-questions li + li { margin-top: 0.6rem; }
+.foundation-benefits, .foundation-reviews { background: #f3eee9; }
+.foundation-benefits .demo-landing-lead { max-width: 36ch; }
+.foundation-benefits li { display: flex; gap: 1rem; padding-block: 0.95rem; border-top: 1px solid var(--foundation-line); }
+.foundation-benefits li:last-child { border-bottom: 1px solid var(--foundation-line); }
+.foundation-benefits li::before { content: ''; width: 0.85rem; height: 0.45rem; margin-top: 0.45rem; border: solid var(--foundation-accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); flex-shrink: 0; }
+
+.foundation-learning, .foundation-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--foundation-gap);
+  margin-top: clamp(2rem, 3vw, 3.5rem);
+}
+.foundation-learning { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.foundation-learning li, .foundation-formats article {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 1.25rem;
+}
+.foundation-learning li { border-top: 1px solid #866d61; padding-top: 1.25rem; }
+.foundation-learning span { color: #e8bfaa; font-size: 0.87rem; letter-spacing: 0.08em; }
+.foundation-learning p { color: #f1e9e2; }
+.foundation-formats article { grid-row: span 4; }
+.foundation-formats img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(1); }
+.foundation-formats .button { justify-self: start; }
+.foundation-preparation { background: var(--paper); }
+.foundation-facilitator {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 42rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+}
+.foundation-facilitator .valerie-portrait-frame { aspect-ratio: 4 / 5; }
+.foundation-reviews figure { display: flex; flex-direction: column; margin: 0; border-top: 1px solid var(--foundation-line); }
+.foundation-reviews blockquote { margin: 1.5rem 0 2rem; font-size: 1.06em; letter-spacing: -0.015em; }
+.foundation-reviews figcaption { margin-top: auto; font-weight: 600; }
+.foundation-reviews figcaption span { display: block; color: #62554c; font-size: 0.9rem; font-weight: 400; }
+.foundation-reviews .foundation-link { margin-top: 2rem; }
+.foundation-faq details { border-top: 1px solid var(--foundation-line); }
+.foundation-faq details:last-child { border-bottom: 1px solid var(--foundation-line); }
+.foundation-faq summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.2rem; font-weight: 500; }
+.foundation-faq summary::-webkit-details-marker { display: none; }
+.foundation-faq summary::after { content: '+' / ''; font-size: 1.6rem; font-weight: 400; line-height: 1; color: var(--foundation-accent); }
+.foundation-faq details[open] summary::after { content: '−' / ''; }
+.foundation-faq details p { padding: 0 2rem 1.5rem 0; }
+html[data-demo-site] .foundation-close .demo-landing-measure { max-width: 40rem; }
+
+@media (max-width: 1050px) {
+  .foundation-learning { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .foundation-intro .demo-landing-image { max-height: 21rem; object-position: center 35%; }
+  .foundation-benefits .demo-landing-lead { max-width: none; }
+  .foundation-facilitator { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: 2rem; }
+  html[data-demo-site] .foundation :is(.foundation-preparation, .foundation-faq) h2 { margin-bottom: 0; }
+}
+@media (max-width: 850px) {
+  .foundation-columns { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+  .foundation-formats article { grid-template-rows: auto; grid-row: auto; row-gap: 1rem; }
+  .foundation-formats img { max-height: 20rem; }
+  .foundation-reviews blockquote { margin-block: 1rem; }
+}
+@media (max-width: 640px) {
+  html[data-demo-site] .foundation-hero { background-image: linear-gradient(rgba(21, 7, 4, 0.42), rgba(21, 7, 4, 0.9)), var(--demo-landing-image); background-position: 70% center; }
+  html[data-demo-site] .foundation-hero h1 { font-size: clamp(2.4rem, 10.8vw, 3.75rem); }
+  .foundation-actions { flex-direction: column; align-items: start; }
+  html[data-demo-site] .foundation .button { width: 100%; justify-content: space-between; gap: 0.65rem; padding-inline: 1rem; text-wrap: balance; }
+  .foundation-learning, .foundation-facilitator { grid-template-columns: minmax(0, 1fr); }
+  .foundation-learning li { row-gap: 0.7rem; }
+  .foundation-facilitator .valerie-portrait-frame { max-width: 17rem; }
+}

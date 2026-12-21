@@ -1,5 +1,13 @@
 export const contentPages = [
   {
+    key: 'yogaMarketingFoundation',
+    path: '/yoga-marketing-foundation/',
+    source: 'yoga-marketing-foundation/index.html',
+    label: 'Yoga Marketing Foundation',
+    status: 'released',
+    dependencies: [],
+  },
+  {
     key: 'about',
     path: '/about/',
     source: 'about/index.html',

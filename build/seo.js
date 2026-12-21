@@ -37,6 +37,11 @@ const pageImages = new Map([
   ['become-a-brand-ambassador/index.html', images.home],
   ['become-a-speaker/index.html', images.partner],
   ['courses/index.html', images.courses],
+  ['yoga-marketing-foundation/index.html', {
+    ...images.partner,
+    title: 'Yoga Marketing Foundation | Support Your Trainees’ Next Steps',
+    description: 'Help trainees clarify their message, promote their teaching and build a practical marketing plan. Flexible options for training providers.',
+  }],
   ['events/index.html', images.events],
   ['events/thank-you/index.html', images.events],
   ...events.map(event => [`events/${event.slug}/index.html`, { src: event.image, alt: event.imageAlt, width: event.imageWidth, height: event.imageHeight }]),
@@ -85,11 +90,13 @@ export function applySeoMetadata(html, fileName) {
       : decode(pageTitle).trim();
   const canonical = `${siteOrigin}${pagePath(fileName)}`;
   const imageUrl = `${siteOrigin}${preview.src}`;
+  const sharingTitle = preview.title ?? title;
+  const sharingDescription = preview.description ?? decode(description);
   const tags = [
     `<link rel="canonical" href="${escape(canonical)}" />`,
     ...Object.entries({
-      'og:title': title,
-      'og:description': decode(description),
+      'og:title': sharingTitle,
+      'og:description': sharingDescription,
       'og:type': article ? 'article' : 'website',
       'og:url': canonical,
       'og:site_name': 'YogaRise',
@@ -103,8 +110,8 @@ export function applySeoMetadata(html, fileName) {
     }).map(([property, value]) => `<meta property="${property}" content="${escape(value)}" />`),
     ...Object.entries({
       'twitter:card': 'summary_large_image',
-      'twitter:title': title,
-      'twitter:description': decode(description),
+      'twitter:title': sharingTitle,
+      'twitter:description': sharingDescription,
       'twitter:image': imageUrl,
       'twitter:image:alt': preview.alt,
     }).map(([name, value]) => `<meta name="${name}" content="${escape(value)}" />`),
