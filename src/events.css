@@ -115,9 +115,9 @@ html[data-demo-site] .event-map-link { display: inline-flex; align-items: center
 html[data-demo-site] .event-hero-price, html[data-demo-site] .event-ticket-price { display: flex; align-items: baseline; gap: 0.75rem; font-size: 3rem; line-height: 1.1; letter-spacing: -0.04em; }
 html[data-demo-site] .event-hero-price span, html[data-demo-site] .event-ticket-price span { font-size: 0.9rem; letter-spacing: 0; }
 html[data-demo-site] .event-hero-booking .event-price-note { font-size: 0.8rem; color: #f1e9e2; }
-html[data-demo-site] .event-ticket-button { gap: 2rem; cursor: pointer; background: transparent; text-align: center; }
+html[data-demo-site] .event-ticket-button { gap: 2rem; cursor: pointer; text-align: center; }
 html[data-demo-site] .event-hero-booking .event-ticket-button { display: flex; width: 100%; justify-content: space-between; margin: 1.5rem 0 0.5rem; color: #1b0907; background: white; border-color: white; }
-html[data-demo-site] .event-hero-booking .event-ticket-button:hover { background: #efe1d5; }
+html[data-demo-site] .event-hero-booking .event-ticket-button:is(:hover, :focus-visible) { background: #efe1d5; }
 html[data-demo-site] .event-programme-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 0.3em; }
 html[data-demo-site] .event-section-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 7vw, 8rem); }
 html[data-demo-site] .event-section-layout > * { min-width: 0; }
@@ -157,7 +157,7 @@ html[data-demo-site] .event-ticket-summary { padding-top: 1.5rem; border-top: 1p
 html[data-demo-site] .event-ticket-summary ul { padding-left: 1.25rem; font-size: 1rem; }
 html[data-demo-site] .event-ticket-summary li { padding-left: 0.25rem; margin-bottom: 0.7rem; }
 html[data-demo-site] .event-ticket-summary .event-ticket-button { color: #fff; background: #32180f; border-color: #32180f; }
-html[data-demo-site] .event-ticket-summary .event-ticket-button:hover { background: #553222; }
+html[data-demo-site] .event-ticket-summary .event-ticket-button:is(:hover, :focus-visible) { background: #553222; }
 html[data-demo-site] .event-joining-note { font-size: 0.9rem; }
 html[data-demo-site] .event-ticket-summary .event-ticket-tagline { margin: 1.25rem 0 0; font-size: 0.85rem; }
 html[data-demo-site] .event-other { background: #fff; }
